@@ -477,23 +477,30 @@ export function drawNightOverlay(ctx, game, cam) {
     if (s.kind === 'campfire' && s.lit && s.burnLeft > 0) lights.push({ x: s.x - cam.x, y: s.y - cam.y, r: 230 });
     if (s.kind === 'shelter') lights.push({ x: s.x - cam.x, y: s.y - cam.y, r: 90 });
   }
-  ctx.save();
-  ctx.fillStyle = `rgba(8,12,38,${(darkness * 0.82).toFixed(3)})`;
-  ctx.fillRect(0, 0, vw, vh);
-  ctx.globalCompositeOperation = 'destination-out';
+  // Build the darkness on an OFFSCREEN canvas, then stamp it over the
+  // world. (destination-out on the main canvas would erase the world
+  // sprites too, washing the whole light pool out to flat green.)
+  const oc = drawNightOverlay._oc || (drawNightOverlay._oc = document.createElement('canvas'));
+  oc.width = vw; oc.height = vh;
+  const octx = oc.getContext('2d');
+  octx.clearRect(0, 0, vw, vh);
+  octx.fillStyle = `rgba(8,12,38,${(darkness * 0.82).toFixed(3)})`;
+  octx.fillRect(0, 0, vw, vh);
+  octx.globalCompositeOperation = 'destination-out';
   for (const l of lights) {
-    const g = ctx.createRadialGradient(l.x, l.y, 10, l.x, l.y, l.r);
+    const g = octx.createRadialGradient(l.x, l.y, 10, l.x, l.y, l.r);
     // Never fully erase the dark: the lit ground stays dimmed, so the
     // light reads as a pool, not a blown-out hole.
     g.addColorStop(0, 'rgba(0,0,0,0.62)');
     g.addColorStop(0.7, 'rgba(0,0,0,0.42)');
     g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
-    ctx.fill();
+    octx.fillStyle = g;
+    octx.beginPath();
+    octx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+    octx.fill();
   }
-  ctx.restore();
+  octx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(oc, 0, 0);
   // Warm tint inside the firelight.
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';

@@ -342,12 +342,16 @@ export class Game {
       this.dayFrac = 0.85;
       p.x = 1500; p.y = 1150;
       p.hp = 74; p.hunger = 61; p.warmth = 58;
+      // No torch in this shot: the smaller light pool keeps the campfire the
+      // visible light source and stops the glow washing the threats out.
+      p.hasTorch = false;
+      p.inventory.torch = 0;
       // Place a lit campfire beside the player and two wolves closing in.
       this.world.structures = this.world.structures.filter((s) => s.kind !== 'campfire');
-      const camp = { id: 9001, kind: 'campfire', x: p.x + 85, y: p.y + 45, hp: 100, lit: true, burnLeft: 200, builtAt: 0 };
+      const camp = { id: 9001, kind: 'campfire', x: p.x + 60, y: p.y + 30, hp: 100, lit: true, burnLeft: 200, builtAt: 0 };
       this.world.structures.push(camp);
-      const w1 = { id: 9002, kind: 'wolf', x: p.x - 70, y: p.y - 20, hp: 70, state: 'attack', dir: 0, stateT: 0, attackT: 0, vx: 0, vy: 0, biteFlash: 1 };
-      const w2 = { id: 9003, kind: 'wolf', x: p.x - 262, y: p.y - 30, hp: 70, state: 'chase', dir: 0, stateT: 0, attackT: 0, vx: 0, vy: 0, biteFlash: 0 };
+      const w1 = { id: 9002, kind: 'wolf', x: p.x - 58, y: p.y - 14, hp: 70, state: 'attack', dir: 0, stateT: 0, attackT: 0, vx: 0, vy: 0, biteFlash: 999 };
+      const w2 = { id: 9003, kind: 'wolf', x: p.x + 150, y: p.y + 95, hp: 70, state: 'chase', dir: Math.PI, stateT: 0, attackT: 0, vx: 0, vy: 0, biteFlash: 0 };
       this.world.wolves.push(w1, w2);
       floater(this.world, p.x - 46, p.y - 64, '-9', '#ff5d5d');
       const wsp = { id: 9004, kind: 'wisp', x: p.x + 92, y: p.y - 88, hp: 45, state: 'chase', dir: 0, stateT: 0, attackT: 0, vx: 0, vy: 0 };
