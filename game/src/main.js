@@ -132,13 +132,13 @@ export class Game {
     const vw = CONFIG.viewWidth;
     const vh = CONFIG.viewHeight;
     const w = 620;
-    const h = 470;
+    const h = 560;
     const px = (vw - w) / 2;
     const py = (vh - h) / 2;
     const ids = Object.keys(CONFIG.recipes);
     ids.forEach((id, i) => {
-      const ry = py + 84 + i * 44;
-      if (x >= px + 16 && x <= px + w - 16 && y >= ry && y <= ry + 38) craft(this, id);
+      const ry = py + 78 + i * 34;
+      if (x >= px + 16 && x <= px + w - 16 && y >= ry && y <= ry + 30) craft(this, id);
     });
   }
 
@@ -167,6 +167,8 @@ export class Game {
     if (code === 'Digit4') eatItem(this, 'berry');
     if (code === 'Digit5') eatItem(this, 'cookedMeal');
     if (code === 'Digit6') eatItem(this, 'bandage');
+    if (code === 'Digit7') eatItem(this, 'berryJam');
+    if (code === 'Digit8') eatItem(this, 'driedMeat');
     if (code === 'Space') {
       const p = this.player;
       playerAction(this, p.x + Math.cos(p.facing) * 80, p.y + Math.sin(p.facing) * 80);
@@ -342,11 +344,14 @@ export class Game {
       p.hp = 74; p.hunger = 61; p.warmth = 58;
       // Place a lit campfire beside the player and two wolves closing in.
       this.world.structures = this.world.structures.filter((s) => s.kind !== 'campfire');
-      const camp = { id: 9001, kind: 'campfire', x: p.x + 130, y: p.y + 60, hp: 100, lit: true, burnLeft: 200, builtAt: 0 };
+      const camp = { id: 9001, kind: 'campfire', x: p.x + 85, y: p.y + 45, hp: 100, lit: true, burnLeft: 200, builtAt: 0 };
       this.world.structures.push(camp);
-      const w1 = { id: 9002, kind: 'wolf', x: p.x - 120, y: p.y - 50, hp: 70, state: 'chase', dir: 0, stateT: 0, attackT: 0, vx: 0, vy: 0, biteFlash: 0 };
-      const w2 = { id: 9003, kind: 'wolf', x: p.x + 190, y: p.y + 110, hp: 70, state: 'chase', dir: 0, stateT: 0, attackT: 0, vx: 0, vy: 0, biteFlash: 0 };
+      const w1 = { id: 9002, kind: 'wolf', x: p.x - 70, y: p.y - 20, hp: 70, state: 'attack', dir: 0, stateT: 0, attackT: 0, vx: 0, vy: 0, biteFlash: 1 };
+      const w2 = { id: 9003, kind: 'wolf', x: p.x - 262, y: p.y - 30, hp: 70, state: 'chase', dir: 0, stateT: 0, attackT: 0, vx: 0, vy: 0, biteFlash: 0 };
       this.world.wolves.push(w1, w2);
+      floater(this.world, p.x - 46, p.y - 64, '-9', '#ff5d5d');
+      const wsp = { id: 9004, kind: 'wisp', x: p.x + 92, y: p.y - 88, hp: 45, state: 'chase', dir: 0, stateT: 0, attackT: 0, vx: 0, vy: 0 };
+      this.world.wisps.push(wsp);
       this.featsDone.add('firstWood');
       this.featsDone.add('firstFire');
       this.cam.x = clamp(p.x - 640, 0, CONFIG.worldWidth - CONFIG.viewWidth);
@@ -361,13 +366,21 @@ export class Game {
     } else if (mode === 'build') {
       this.dayFrac = 0.35;
       this.day = 3;
-      p.x = 1500; p.y = 1150;
+      // Stage in the ember flats (south-east biome) in the rain, so the shot
+      // proves a second biome + weather, not just the home meadow.
+      p.x = 2500; p.y = 1800;
       p.hp = 96; p.hunger = 84;
+      this.world.rain = true;
+      for (let i = 0; i < 80; i++) this.world.rainDrops.push({ x: Math.random() * CONFIG.viewWidth, y: Math.random() * CONFIG.viewHeight });
+      p.inventory.woodenSpear = 1;
+      p.hasSpear = true;
+      p.inventory.berryJam = 1;
+      p.inventory.driedMeat = 1;
       this.world.structures.push(
         { id: 9011, kind: 'campfire', x: p.x + 60, y: p.y + 30, hp: 100, lit: true, burnLeft: 200, builtAt: 0 },
         { id: 9012, kind: 'shelter', x: p.x - 120, y: p.y - 60, hp: 100, lit: false, burnLeft: 0, builtAt: 0 },
         { id: 9013, kind: 'wall', x: p.x + 140, y: p.y - 90, hp: 60, lit: false, burnLeft: 0, builtAt: 0 },
-        { id: 9014, kind: 'wall', x: p.x + 140, y: p.y + 110, hp: 60, lit: false, burnLeft: 0, builtAt: 0 },
+        { id: 9014, kind: 'stoneWall', x: p.x + 140, y: p.y + 110, hp: 140, lit: false, burnLeft: 0, builtAt: 0 },
         { id: 9015, kind: 'spikes', x: p.x + 220, y: p.y + 10, hp: 40, lit: false, burnLeft: 0, builtAt: 0 },
       );
       this.featsDone.add('firstWood');

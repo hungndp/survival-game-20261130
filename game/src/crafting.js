@@ -29,8 +29,8 @@ export function craft(game, recipeId) {
   const recipe = CONFIG.recipes[recipeId];
   if (!recipe || !canCraft(player, recipeId)) return false;
 
-  // Cooked meals need a lit campfire nearby; everything else is hand-made.
-  if (recipeId === 'cookedMeal') {
+  // Cooked food needs a lit campfire nearby; everything else is hand-made.
+  if (recipeId === 'cookedMeal' || recipeId === 'driedMeat') {
     const fire = nearestStructure(game.world, 'campfire', player.x, player.y, 180);
     if (!fire || !fire.lit || fire.burnLeft <= 0) {
       game.toast('Cook at a lit campfire — stand close to one first.');
@@ -42,7 +42,18 @@ export function craft(game, recipeId) {
   if (recipeId === 'cookedMeal') {
     player.inventory.cookedMeal += 1;
     game.addFeat('feast');
-    game.toast('Cooked Meal ready — press 6 to eat it.');
+    game.toast('Cooked Meal ready — press 5 to eat it.');
+  } else if (recipeId === 'driedMeat') {
+    player.inventory.driedMeat += 1;
+    game.addFeat('feast');
+    game.toast('Dried Meat ready — press 8 to eat it. Keeps for the hard days.');
+  } else if (recipeId === 'berryJam') {
+    player.inventory.berryJam += 1;
+    game.toast('Berry Jam jarred — press 7 to eat it.');
+  } else if (recipeId === 'woodenSpear') {
+    player.inventory.woodenSpear += 1;
+    player.hasSpear = true;
+    game.toast('Wooden Spear equipped — your strikes hit 60% harder.');
   } else if (recipeId === 'bandage') {
     player.inventory.bandage += 1;
   } else if (recipeId === 'torch') {
@@ -95,6 +106,21 @@ export function eatItem(game, item) {
     player.inventory.bandage -= 1;
     player.hp = Math.min(CONFIG.player.maxHealth, player.hp + 25);
     game.toast('Bandage used. +25 health.');
+    game.sfx.eat();
+    return true;
+  }
+  if (item === 'berryJam' && player.inventory.berryJam > 0) {
+    player.inventory.berryJam -= 1;
+    player.hunger = Math.min(CONFIG.player.maxHunger, player.hunger + 30);
+    player.hp = Math.min(CONFIG.player.maxHealth, player.hp + 5);
+    game.toast('Berry Jam eaten. +30 hunger, +5 health.');
+    game.sfx.eat();
+    return true;
+  }
+  if (item === 'driedMeat' && player.inventory.driedMeat > 0) {
+    player.inventory.driedMeat -= 1;
+    player.hunger = Math.min(CONFIG.player.maxHunger, player.hunger + 55);
+    game.toast('Dried Meat eaten. +55 hunger.');
     game.sfx.eat();
     return true;
   }

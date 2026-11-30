@@ -1,4 +1,4 @@
-# Emberfall Vale — Survive 7 Days: 3 biomes, day-night cold, wolves + wisps, gather-craft-build, 12 feats
+# Emberfall Vale — Survive 7 Days: 3 biomes, day-night cold, wolves + wisps, gather-craft-build (12 recipes), 12 feats
 
 [![make.fun](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
 [![rank](https://make.fun/badge/best-survival-game-20261130-2200/hungndp/survival-game-20261130/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
@@ -14,7 +14,7 @@ An original 2D canvas survival game, built for the make.fun best-survival-game b
 - **Day/night rhythm** — a 150-second day with dawn, dusk and a dangerous night; darkness, firelight and torchlight are real light, and the cold drains warmth unless you stand by fire or shelter
 - **Weather** — rain moves in on some days and makes the night colder
 - **Threat AI with states** — wolves wander, chase, attack and flee; they keep away from lit campfires and are wounded by spike traps; walls block them; wisps hunt only at night; hares flee and can be hunted for meat
-- **Gather → craft → answer danger** — 8 recipes (campfire, torch, stone axe, shelter, wooden wall, spike trap, cooked meal, bandage); meals need a lit campfire; sleeping in a shelter skips the night at a hunger cost
+- **Gather → craft → answer danger** — 12 recipes (campfire, torch, stone axe, shelter, wooden wall, stone wall, spike trap, cooked meal, bandage, berry jam, dried meat, wooden spear); meals need a lit campfire; sleeping in a shelter skips the night at a hunger cost
 - **Vitals that trade off** — health, hunger, stamina and warmth; sprinting spends stamina, starving and freezing both hurt
 - **Feel & polish** — click-to-gather with hit feedback and floating pickups, swing arcs, bite flashes, a day dial, a live vale minimap (structures, wolves, you), toasts and feat banners
 - **12 feats** — First Wood, First Fire, First Shelter, Night One, Wolf Repelled, Hunter, Trail Feast, Builder, Three Dawns, Five Dawns, Well Stocked, Vale Survivor

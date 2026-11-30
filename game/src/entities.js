@@ -14,8 +14,9 @@ export function makePlayer(x, y) {
     warmth: CONFIG.player.maxWarmth,
     facing: 0, moving: false, sprinting: false,
     attackT: 0, swingT: 0, hurtT: 0,
-    inventory: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, cookedMeal: 0, torch: 0, stoneAxe: 0, bandage: 0 },
+    inventory: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, cookedMeal: 0, torch: 0, stoneAxe: 0, bandage: 0, berryJam: 0, driedMeat: 0, woodenSpear: 0 },
     hasAxe: false,
+    hasSpear: false,
     hasTorch: false,
     kills: 0,
     gathered: 0,
@@ -62,11 +63,12 @@ export function playerAction(game, wx, wy) {
     if (d < bestD) { bestD = d; best = t; }
   }
   if (best) {
-    best.hp -= CONFIG.player.attackDamage;
+    const dmg = player.hasSpear ? Math.round(CONFIG.player.attackDamage * 1.6) : CONFIG.player.attackDamage;
+    best.hp -= dmg;
     best.state = best.kind === 'hare' ? 'flee' : 'chase';
     best.stateT = 0;
     burst(game.world, best.x, best.y, '#ffd34d', 8);
-    floater(game.world, best.x, best.y - 20, `-${CONFIG.player.attackDamage}`, '#ffd34d');
+    floater(game.world, best.x, best.y - 20, `-${dmg}`, '#ffd34d');
     game.sfx.hit();
     if (best.hp <= 0) {
       if (best.kind === 'hare') {

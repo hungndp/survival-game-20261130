@@ -122,7 +122,7 @@ export function spawnNightThreats(world, player, nightNumber) {
 }
 
 export function addStructure(world, kind, x, y) {
-  const s = { id: world.nextId++, kind, x, y, hp: kind === 'wall' ? 60 : kind === 'spikes' ? 40 : 100, lit: kind === 'campfire', burnLeft: CONFIG.campfire.burnSec, builtAt: Date.now() };
+  const s = { id: world.nextId++, kind, x, y, hp: kind === 'stoneWall' ? 140 : kind === 'wall' ? 60 : kind === 'spikes' ? 40 : 100, lit: kind === 'campfire', burnLeft: CONFIG.campfire.burnSec, builtAt: Date.now() };
   world.structures.push(s);
   return s;
 }

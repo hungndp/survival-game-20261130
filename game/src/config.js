@@ -96,6 +96,10 @@ export const CONFIG = {
     spikes: { wood: 3, stone: 2 },
     cookedMeal: { meat: 1, berry: 1 },
     bandage: { fiber: 2 },
+    berryJam: { berry: 3, fiber: 1 },
+    driedMeat: { meat: 2 },
+    woodenSpear: { wood: 3, stone: 1, fiber: 1 },
+    stoneWall: { stone: 4 },
   },
 
   // World population.
@@ -115,6 +119,9 @@ export const ITEM_NAMES = {
   torch: 'Torch',
   stoneAxe: 'Stone Axe',
   bandage: 'Bandage',
+  berryJam: 'Berry Jam',
+  driedMeat: 'Dried Meat',
+  woodenSpear: 'Wooden Spear',
 };
 
 export const RECIPE_INFO = {
@@ -126,4 +133,8 @@ export const RECIPE_INFO = {
   spikes: { name: 'Spike Trap', blurb: 'Wounds wolves that step on it.' },
   cookedMeal: { name: 'Cooked Meal', blurb: 'Needs a lit campfire. +40 hunger.' },
   bandage: { name: 'Bandage', blurb: 'Restores 25 health.' },
+  berryJam: { name: 'Berry Jam', blurb: 'Sweet trail food. +30 hunger, +5 health.' },
+  driedMeat: { name: 'Dried Meat', blurb: 'Needs a lit campfire. +55 hunger.' },
+  woodenSpear: { name: 'Wooden Spear', blurb: 'Hits 60% harder than bare hands.' },
+  stoneWall: { name: 'Stone Wall', blurb: 'Far tougher than wood. Wolves hate it.' },
 };

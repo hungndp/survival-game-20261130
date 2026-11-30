@@ -256,6 +256,19 @@ function drawStructure(ctx, cam, s, time) {
     ctx.fillRect(p.x - 26, p.y - 30, 52, 5);
     return;
   }
+  if (s.kind === 'stoneWall') {
+    ctx.fillStyle = '#8d9299';
+    ctx.fillRect(p.x - 27, p.y - 28, 54, 32);
+    ctx.fillStyle = '#6f747b';
+    ctx.fillRect(p.x - 27, p.y - 14, 54, 3);
+    ctx.fillRect(p.x - 27, p.y + 0, 54, 3);
+    ctx.fillRect(p.x - 10, p.y - 28, 3, 14);
+    ctx.fillRect(p.x + 8, p.y - 14, 3, 14);
+    ctx.fillRect(p.x - 2, p.y + 0, 3, 4);
+    ctx.fillStyle = '#aeb4ba';
+    ctx.fillRect(p.x - 27, p.y - 32, 54, 5);
+    return;
+  }
   if (s.kind === 'spikes') {
     ctx.fillStyle = '#6b4a2f';
     ctx.beginPath();
@@ -715,7 +728,7 @@ export function drawCraftPanel(ctx, game) {
   ctx.fillStyle = 'rgba(8,12,8,0.72)';
   ctx.fillRect(0, 0, vw, vh);
   const w = 620;
-  const h = 500;
+  const h = 560;
   const x = (vw - w) / 2;
   const y = (vh - h) / 2;
   panel(ctx, x, y, w, h, '#22301f');
@@ -727,22 +740,22 @@ export function drawCraftPanel(ctx, game) {
   ctx.fillText('Click a recipe to make it. Structures appear in front of you.', x + 24, y + 64);
   const ids = Object.keys(CONFIG.recipes);
   ids.forEach((id, i) => {
-    const ry = y + 84 + i * 44;
+    const ry = y + 78 + i * 34;
     const can = game.canCraft(id);
     ctx.fillStyle = can ? 'rgba(125,219,106,0.18)' : 'rgba(255,255,255,0.05)';
-    ctx.fillRect(x + 16, ry, w - 32, 38);
+    ctx.fillRect(x + 16, ry, w - 32, 30);
     ctx.strokeStyle = can ? '#7ddb6a' : 'rgba(255,255,255,0.2)';
-    ctx.strokeRect(x + 16.5, ry + 0.5, w - 32, 38);
+    ctx.strokeRect(x + 16.5, ry + 0.5, w - 32, 30);
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 16px sans-serif';
-    ctx.fillText(`${i + 1}. ${game.recipeName(id)}`, x + 28, ry + 24);
-    ctx.font = '13px sans-serif';
+    ctx.font = 'bold 15px sans-serif';
+    ctx.fillText(`${i + 1}. ${game.recipeName(id)}`, x + 28, ry + 20);
+    ctx.font = '12px sans-serif';
     ctx.fillStyle = '#cfd6c2';
-    ctx.fillText(game.recipeBlurb(id), x + 250, ry + 24);
+    ctx.fillText(game.recipeBlurb(id), x + 250, ry + 20);
     ctx.fillStyle = can ? '#9dff8a' : '#ff9d8a';
-    ctx.font = 'bold 13px sans-serif';
+    ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText(game.recipeCost(id), x + w - 28, ry + 24);
+    ctx.fillText(game.recipeCost(id), x + w - 28, ry + 20);
     ctx.textAlign = 'left';
   });
   ctx.fillStyle = '#ffe9b0';
